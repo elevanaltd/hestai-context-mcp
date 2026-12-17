@@ -1,0 +1,39 @@
+# DECISION-RECORDS-SIMPLE-MODEL-EVERY-REPO-20261217
+
+**Date:** 2026-12-17 · **Decided by:** the operator, first-party, in Claude Code session `2dee4067-43bf-441e-89e5-5d3e701dec18` · In force from the operator's merge of this PR.
+
+## Decision
+
+This repository adopts the simple decision-record model that the operator ratified in `elevana-studio` as HO-DECISION-RECORDS-SIMPLE-MODEL-20261206:
+
+1. A record on `main` is in force and carries no status field. Status lines in existing records are historical. A proposal lives in an open PR or in conversation.
+2. A dead record moves to `.hestai/decisions/archive/`. No separate supersede record is needed.
+3. Records are plain markdown, edited in normal PRs, existing `.oct.md` records included. A new file is named with its token in lowercase; the token stays uppercase in the first heading.
+4. `submit_governance` may draft a record but is not required.
+
+## Replaces
+
+- HO-RECORDS-YAML-DEFAULT-20261031, archived in this PR.
+- In any other record or ADR here, a clause that requires a record to be compiled, written in OCTAVE or quoted YAML, carry a status, be indexed in `MANIFEST.md`, or be amended only through a tool. The rest of those documents stands.
+
+## What does not change
+
+- The code. `submit_governance` still writes quoted YAML and updates `MANIFEST.md`, and the readers still read OCTAVE and quoted YAML. Records written that way stay valid.
+- What gets a record: product, architecture, security-model and North Star decisions.
+
+## Known gap
+
+Measured 2026-12-17 against `elevana-studio`:
+
+- `lookup_decision` returns `TOKEN_NOT_FOUND` for a plain-markdown record on `main` (HO-DECISION-RECORDS-SIMPLE-MODEL-20261206).
+- It returns an archived record as `RATIFIED`, with only the path showing `archive/` (HO-DECISION-RECORD-SHAPE-AND-AMENDMENT-DISCIPLINE-20260909).
+
+Until the readers change, search `.hestai/decisions/` directly and check the path. This record is itself invisible to `lookup_decision`.
+
+## Operator's words
+
+Asked: "Does the 2026-12-06 record ruling apply to every repo? It's filed only in `elevana-studio`. I assumed yes, except where a repo has its own format ruling, as `hestai-context-mcp` does."
+
+> "1. Yes to every repo"
+
+Transcript line 408, 2026-12-17T05:20:44Z. This record reads "every repo" as including this one, so the exception offered in the question does not apply.
