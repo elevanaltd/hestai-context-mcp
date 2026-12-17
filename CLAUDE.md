@@ -74,7 +74,7 @@ Current coverage: ~89%.
 
 ## Decision Records
 
-Plain markdown in `.hestai/decisions/`, edited in normal PRs; on `main` means in force; retire a record by moving it to `archive/` (DECISION-RECORDS-SIMPLE-MODEL-EVERY-REPO-20261217). Search the folder first, then use the lookup tools: `lookup_decision` does not read plain-markdown records and still returns archived ones.
+Plain markdown in `.hestai/decisions/`, edited in normal PRs; an existing `.oct.md` record is edited the same way but must still parse, because the readers parse it; on `main` means in force; retire a record by moving it to `archive/` (DECISION-RECORDS-SIMPLE-MODEL-EVERY-REPO-20261217). Search the folder first, then use the lookup tools and check the path of what they return: `lookup_decision` gives `TOKEN_NOT_FOUND` for a plain-markdown record in force, and returns a record in `archive/` as `RATIFIED`.
 
 ## Octave Tooling
 

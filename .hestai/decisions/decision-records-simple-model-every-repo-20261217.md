@@ -8,13 +8,16 @@ This repository adopts the simple decision-record model that the operator ratifi
 
 1. A record on `main` is in force and carries no status field. Status lines in existing records are historical. A proposal lives in an open PR or in conversation.
 2. A dead record moves to `.hestai/decisions/archive/`. No separate supersede record is needed.
-3. Records are plain markdown, edited in normal PRs, existing `.oct.md` records included. A new file is named with its token in lowercase; the token stays uppercase in the first heading.
+3. Records are plain markdown, edited in normal PRs, existing `.oct.md` records included; an edited `.oct.md` record must still parse. A new file is named with its token in lowercase; the token stays uppercase in the first heading.
 4. `submit_governance` may draft a record but is not required.
 
 ## Replaces
 
 - HO-RECORDS-YAML-DEFAULT-20261031, archived in this PR.
-- In any other record or ADR here, a clause that requires a record to be compiled, written in OCTAVE or quoted YAML, carry a status, be indexed in `MANIFEST.md`, or be amended only through a tool. The rest of those documents stands.
+- In any other record or ADR here, a clause that requires a record to be compiled, written in OCTAVE or quoted YAML, carry a status, be indexed in `MANIFEST.md`, or be amended only through a tool. The rest of those documents stands. The main ones, not a full list:
+  - ADR-RFC-ARCH-004 sections 1.1, 1.2 and 1.4, as requirements on new records. They still describe the format the tools read and write.
+  - EPIC4-RECORDS-YAML-BATCH-MERGE-AUTHORITY-20261025, the clause that prose mode writes YAML, as a requirement.
+  - HO-GOVERNANCE-AMEND-IN-PLACE-20260926, the clause that a tool later takes over amendments from the reviewed PR. Amending in place by PR stands.
 
 ## What does not change
 
