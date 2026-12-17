@@ -28,12 +28,16 @@ Measured 2026-12-17 against `elevana-studio`:
 - `lookup_decision` returns `TOKEN_NOT_FOUND` for a plain-markdown record on `main` (HO-DECISION-RECORDS-SIMPLE-MODEL-20261206).
 - It returns an archived record as `RATIFIED`, with only the path showing `archive/` (HO-DECISION-RECORD-SHAPE-AND-AMENDMENT-DISCIPLINE-20260909).
 
-Until the readers change, search `.hestai/decisions/` directly and check the path. This record is itself invisible to `lookup_decision`.
+Until the readers change, search `.hestai/decisions/` first, then use the lookup tools, and check the path of anything they return. This record is itself invisible to `lookup_decision`.
 
 ## Operator's words
 
+Claude Code session `2dee4067-43bf-441e-89e5-5d3e701dec18`, 2026-12-17.
+
 Asked: "Does the 2026-12-06 record ruling apply to every repo? It's filed only in `elevana-studio`. I assumed yes, except where a repo has its own format ruling, as `hestai-context-mcp` does."
 
-> "1. Yes to every repo"
+> "1. Yes to every repo" (transcript line 408, 05:20:44Z)
 
-Transcript line 408, 2026-12-17T05:20:44Z. This record reads "every repo" as including this one, so the exception offered in the question does not apply.
+Then told that no exceptions were kept for individual repos, and that HO-RECORDS-YAML-DEFAULT-20261031 "is still in force in `hestai-context-mcp` and says the opposite", and asked whether to open the PRs for the ruling.
+
+> "Yes, proceed with those fixes and PRs" (transcript line 452, 05:26:00Z)

@@ -74,7 +74,7 @@ Current coverage: ~89%.
 
 ## Decision Records
 
-Plain markdown in `.hestai/decisions/`, edited in normal PRs; on `main` means in force; retire a record by moving it to `archive/` (DECISION-RECORDS-SIMPLE-MODEL-EVERY-REPO-20261217). Search the folder directly: `lookup_decision` does not read plain-markdown records and still returns archived ones.
+Plain markdown in `.hestai/decisions/`, edited in normal PRs; on `main` means in force; retire a record by moving it to `archive/` (DECISION-RECORDS-SIMPLE-MODEL-EVERY-REPO-20261217). Search the folder first, then use the lookup tools: `lookup_decision` does not read plain-markdown records and still returns archived ones.
 
 ## Octave Tooling
 
