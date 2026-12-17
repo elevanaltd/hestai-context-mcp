@@ -97,8 +97,9 @@ the decision lookup discipline and governance record exception:
 - Decision records are plain markdown, edited in normal PRs. `submit_governance` may draft one but is not required.
 ```
 
-If your project also uses the `octave` MCP server, exempt `.hestai/decisions/` from any rule that
-`.oct.md` files are written only with `octave_write`. An edited `.oct.md` record must still parse.
+If your project also uses the `octave` MCP server, exempt decision records from any rule that
+`.oct.md` files are written only with `octave_write`. Other `.oct.md` files under `.hestai/decisions/`,
+such as a frozen monolith, stay under that rule. An edited `.oct.md` record must still parse.
 
 The rules behind this block are in
 [`decision-records-simple-model-every-repo-20261217.md`](.hestai/decisions/decision-records-simple-model-every-repo-20261217.md).
