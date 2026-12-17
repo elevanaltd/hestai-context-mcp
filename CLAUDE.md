@@ -72,11 +72,15 @@ Current coverage: ~89%.
 - Conventional commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`
 - PRs require CI green
 
+## Decision Records
+
+Plain markdown in `.hestai/decisions/`, edited in normal PRs; an existing `.oct.md` record is edited the same way but must still parse, because the readers parse it; on `main` means in force; retire a record by moving it to `archive/` (DECISION-RECORDS-SIMPLE-MODEL-EVERY-REPO-20261217). Search the folder first, then use the lookup tools and check the path of what they return: `lookup_decision` gives `TOKEN_NOT_FOUND` for a plain-markdown record in force, and returns a record in `archive/` as `RATIFIED`.
+
 ## Octave Tooling
 
 **octave-mcp version in use: v1.15.0**
 
-All `.oct.md` files must be written via `mcp__octave__octave_write` (OCTAVE_WRITE_GATE — never use Write/Edit tools on `.oct.md` files).
+All `.oct.md` files except decision records must be written via `mcp__octave__octave_write` (OCTAVE_WRITE_GATE — never use Write/Edit tools on them).
 
 Full upgrade detail: `.hestai/decisions/tooling/octave-preserve-mode-upgrade.md`.
 

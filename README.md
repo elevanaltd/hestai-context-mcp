@@ -86,35 +86,23 @@ Add the following block to `~/.claude/CLAUDE.md` (applies to all repos) to wire 
 the decision lookup discipline and governance record exception:
 
 ```
-===DECISION_LOOKUP_DISCIPLINE===
-⚠️::BLOCKING_DIRECTIVE
-SCOPE::ALL_repos[hestai-context_enabled]
-TRIGGER::before_work[architectural∨scope_affecting∨security∨db_schema]
-PRECONDITION:
-  STEP_0::[token_unknown→mcp__hestai-context__list_decisions[working_dir]→identify_relevant_token]
-  STEP_1::mcp__hestai-context__lookup_decision[token∧working_dir]
-  STEP_2::[token_resolves→mcp__hestai-context__trace_supersedure[token∧working_dir]→terminal_ratified_state]
-RESULT_HANDLING::[honour_ratified_decisions∧NO_relitigate→escalate_requirements-steward]
-CREATION_PATH::[new_decisions→mcp__hestai-context__submit_governance[prose_input∧working_dir]]
-===END_DECISION_LOOKUP_DISCIPLINE===
+## Decision lookup
+
+- Before architectural, scope-affecting, security or database-schema work, look for a ratified decision:
+  1. Search `.hestai/decisions/` on `main` by token or topic, leaving out `archive/`.
+  2. Run `lookup_decision`, then `trace_supersedure`, on each token found. With no token known, use `list_decisions`.
+  3. Check the path of every result. A record under `archive/` is retired, whatever its status says.
+- `TOKEN_NOT_FOUND` does not mean no decision exists: the tool does not read plain-markdown records.
+- Ratified decisions are binding. Escalate a conflict to `requirements-steward`.
+- Decision records are plain markdown, edited in normal PRs. `submit_governance` may draft one but is not required.
 ```
 
-If your project also uses the `octave` MCP server, add this exception line inside your
-existing `===OCTAVE_WRITE_GATE===` block (after `MAIN_AUTHOR::octave-secretary`):
+If your project also uses the `octave` MCP server, exempt decision records from any rule that
+`.oct.md` files are written only with `octave_write`. Other `.oct.md` files under `.hestai/decisions/`,
+such as a frozen monolith, stay under that rule. An edited `.oct.md` record must still parse.
 
-```
-EXCEPTION_DECISION_RECORD::[.hestai/decisions/[DECISION_RECORD]→mcp__hestai-context__submit_governance[prose_input∧working_dir]∧NOT_octave_write]
-```
-
-**What this does:**
-- Before any architectural, scope, security, or DB-schema work: scan the decision
-  corpus (`list_decisions`), resolve a specific record (`lookup_decision`), walk the
-  supersedure chain to the terminal ratified state (`trace_supersedure`)
-- Ratified decisions are binding — no re-litigation without escalating to
-  requirements-steward
-- New decisions are authored via `submit_governance(prose_input, working_dir)` —
-  the tool handles OCTAVE compilation, token assignment, and PR creation
-- `octave_write` is NOT used for governance records
+The rules behind this block are in
+[`decision-records-simple-model-every-repo-20261217.md`](.hestai/decisions/decision-records-simple-model-every-repo-20261217.md).
 
 ## Design Principles
 
